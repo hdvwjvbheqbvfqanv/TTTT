@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="lasereyes"
+version="0.1.0"
+displayName="Laser Eyes"
+authors="LaserEyes Team"
+description='''Two-eye laser power for Minecraft 1.21.1.'''
+
+[[dependencies.lasereyes]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.172,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.lasereyes]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
