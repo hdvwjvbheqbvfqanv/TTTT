@@ -42,3 +42,8 @@
 
 - https://docs.neoforged.net/docs/1.21.1/
 - https://docs.neoforged.net/docs/1.21.1/gettingstarted/
+
+
+## Автоматическая сборка
+
+[![Build Laser Eyes](https://github.com/hdvwjvbheqbvfqanv/TTTT/actions/workflows/build.yml/badge.svg)](https://github.com/hdvwjvbheqbvfqanv/TTTT/actions/workflows/build.yml)
