@@ -19,7 +19,9 @@ public final class LaserKeys {
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_E, "key.categories.lasereyes");
     private static int mode = 0;
 
-    private LaserKeys() {}\n\n    public static int getMode() { return mode; }
+    private LaserKeys() {}
+
+    public static int getMode() { return mode; }
 
     @SubscribeEvent
     public static void registerKeys(RegisterKeyMappingsEvent event) {
