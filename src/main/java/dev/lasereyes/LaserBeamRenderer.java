@@ -31,7 +31,7 @@ public final class LaserBeamRenderer {
         Vec3 look = player.getLookAngle().normalize();
         Vec3 side = look.cross(new Vec3(0, 1, 0)).normalize();
         if (side.lengthSqr() < 0.001) side = new Vec3(1, 0, 0);
-        Vec3 eye = player.getEyePosition(event.getPartialTick().getGameTimeDeltaPartialTick(false));
+        Vec3 eye = player.getEyePosition();
         Vec3 left = eye.add(side.scale(-0.115)).add(look.scale(0.12)).add(0, -0.075, 0);
         Vec3 right = eye.add(side.scale(0.115)).add(look.scale(0.12)).add(0, -0.075, 0);
 
