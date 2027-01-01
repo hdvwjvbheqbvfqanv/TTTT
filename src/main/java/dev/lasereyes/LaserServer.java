@@ -104,7 +104,7 @@ public final class LaserServer {
     private static void damageNearestTarget(ServerPlayer player, Vec3 left, Vec3 right, Vec3 direction) {
         Vec3 leftEnd = left.add(direction.scale(RANGE));
         Vec3 rightEnd = right.add(direction.scale(RANGE));
-        AABB search = new AABB(left, leftEnd).minmax(new AABB(right, rightEnd)).inflate(0.8);
+        AABB search = new AABB(left, leftEnd).inflate(1.0);
         LivingEntity nearest = null;
         double best = RANGE * RANGE;
         for (Entity entity : player.serverLevel().getEntities(player, search,
