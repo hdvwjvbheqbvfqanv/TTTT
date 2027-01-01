@@ -30,9 +30,10 @@ public final class LaserNetwork {
     private static void registerPayloads(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar("1");
         registrar.playToServer(ModePayload.TYPE, ModePayload.STREAM_CODEC,
-                (payload, context) -> context.enqueueWork(() ->
-                        if (context.player() instanceof ServerPlayer player) {
-                            LaserServer.setMode(player, payload.mode());
-                        }));
+                (payload, context) -> context.enqueueWork(() -> {
+                    if (context.player() instanceof ServerPlayer player) {
+                        LaserServer.setMode(player, payload.mode());
+                    }
+                }));
     }
 }
