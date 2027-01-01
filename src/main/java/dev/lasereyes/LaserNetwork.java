@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import net.minecraft.server.level.ServerPlayer;
 
 public final class LaserNetwork {
     private LaserNetwork() {}
@@ -30,6 +31,8 @@ public final class LaserNetwork {
         PayloadRegistrar registrar = event.registrar("1");
         registrar.playToServer(ModePayload.TYPE, ModePayload.STREAM_CODEC,
                 (payload, context) -> context.enqueueWork(() ->
-                        LaserServer.setMode(context.player(), payload.mode())));
+                        if (context.player() instanceof ServerPlayer player) {
+                            LaserServer.setMode(player, payload.mode());
+                        }));
     }
 }
